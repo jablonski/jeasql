@@ -13,7 +13,7 @@
   "dependencies": {
     "@fastify/cookie": "11.1.5",
     "@fastify/multipart": "10.1.9",
-    "jeasx": "3.0.1"
+    "jeasx": "3.0.2"
   },
   "devDependencies": {
     "typescript": "7.0.2"
