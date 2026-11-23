@@ -29,17 +29,23 @@ export default {
   /** @type {(fastify: import("fastify").FastifyInstance) => import("fastify").FastifyInstance} */
   FASTIFY_SERVER: (fastify) =>
     fastify
-      // bodyLimit doesn't cover multipart: BLOB uploads have their own limit.
-      .register(import("@fastify/multipart"), {
-        limits: {
-          fileSize: 64 * 1024 * 1024,
-          // Field names carry column names ("v.<column>"); the default of 100 bytes cuts long ones off.
-          fieldNameSize: 1024,
-          // Uploads are buffered in memory: one file per column is plenty.
-          files: 100,
-          fields: 10_000,
+      // Multipart bodies (forms with BLOB uploads) are parsed with the built-in FormData,
+      // buffered in memory; they get a larger body limit than the default.
+      .addContentTypeParser(
+        "multipart/form-data",
+        { parseAs: "buffer", bodyLimit: 64 * 1024 * 1024 },
+        (request, body, done) => {
+          new Response(body, { headers: { "content-type": request.headers["content-type"] } })
+            .formData()
+            .then(
+              (form) => done(null, form),
+              (error) => {
+                error.statusCode = 400;
+                done(error);
+              },
+            );
         },
-      })
+      )
       .register(import("@fastify/cookie"))
       // Errors Fastify raises itself (malformed JSON, too large bodies, …) and uncaught ones,
       // in the app's own format: {"error": …} for scripts (like jsonError), plain text otherwise.

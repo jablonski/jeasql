@@ -2,7 +2,7 @@ import type { FastifyRequest } from "fastify";
 import { jsxToString } from "jsx-async-runtime";
 import Cell from "../components/Cell.tsx";
 import { keyJson, parseKey, updateCell } from "../server/db.ts";
-import { jsonBody, jsonError, postOnly, readForm } from "../server/http/request.ts";
+import { isMultipart, jsonBody, jsonError, postOnly, readForm } from "../server/http/request.ts";
 import { errorMessage } from "../server/lib/errors.ts";
 import { field } from "../server/lib/fields.ts";
 
@@ -11,7 +11,7 @@ import { field } from "../server/lib/fields.ts";
  * with fields table, key (JSON) and column plus the uploaded file as value.
  */
 async function readCellUpdate(request: FastifyRequest) {
-  if (request.isMultipart()) {
+  if (isMultipart(request)) {
     const { fields, files } = await readForm(request);
     if (!files.file) {
       throw new Error("No file uploaded");

@@ -1,5 +1,4 @@
 import "@fastify/cookie";
-import "@fastify/multipart";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { DatabaseSync } from "node:sqlite";
 

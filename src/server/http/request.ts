@@ -97,42 +97,50 @@ export function queryParams(request: FastifyRequest): Record<string, string> {
  * an empty object for other methods. JSON requests use jsonBody instead.
  */
 export function formBody(request: FastifyRequest): Record<string, string> {
-  return (isPost(request) ? (request.body ?? {}) : {}) as Record<string, string>;
+  const body = request.body;
+  return (isPost(request) && !(body instanceof FormData) ? (body ?? {}) : {}) as Record<
+    string,
+    string
+  >;
 }
 
 /** The fields of a JSON request body, whose values may be of any JSON type. */
 export function jsonBody(request: FastifyRequest): Record<string, unknown> {
   const body = request.body;
-  return typeof body === "object" && body !== null && !Array.isArray(body)
+  return typeof body === "object" &&
+    body !== null &&
+    !Array.isArray(body) &&
+    !(body instanceof FormData)
     ? (body as Record<string, unknown>)
     : {};
 }
 
 /**
- * Reads a multipart request: text fields as strings, chosen files as bytes.
- * File inputs left empty (no filename) are skipped.
+ * Reads a multipart request (parsed into FormData, see jeasx.config.js):
+ * text fields as strings, chosen files as bytes. A file input left empty arrives as an
+ * empty string field, which form readers ignore like any other empty value.
  */
-async function readMultipart(request: FastifyRequest) {
+async function readMultipart(form: FormData) {
   const fields = dict<string>();
   const files = dict<Uint8Array>();
-  for await (const part of request.parts()) {
-    if (part.type === "file") {
-      if (part.filename) {
-        files[part.fieldname] = new Uint8Array(await part.toBuffer());
-      } else {
-        // An empty file input: drain the stream (the parser waits for it) without buffering.
-        part.file.resume();
-      }
+  for (const [name, value] of form) {
+    if (typeof value === "string") {
+      fields[name] = value;
     } else {
-      fields[part.fieldname] = String(part.value);
+      files[name] = new Uint8Array(await value.arrayBuffer());
     }
   }
   return { fields, files };
 }
 
+/** Whether the request was sent as multipart/form-data. */
+export function isMultipart(request: FastifyRequest): boolean {
+  return request.body instanceof FormData;
+}
+
 /** Form fields and uploaded files of a POST request, multipart or not. */
 export async function readForm(request: FastifyRequest) {
-  return request.isMultipart()
-    ? readMultipart(request)
+  return request.body instanceof FormData
+    ? readMultipart(request.body)
     : { fields: formBody(request), files: {} as Record<string, Uint8Array> };
 }

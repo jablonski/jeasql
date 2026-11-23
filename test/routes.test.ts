@@ -61,7 +61,6 @@ function call(
     body,
     query: {},
     cookies: loggedIn ? { [COOKIE]: sessionToken() } : {},
-    isMultipart: () => false,
   };
   // The same object the reply writes to, so async handlers fill it in after `await result`.
   return Object.assign(fake, { result: handler.call({}, { request, reply }) });
