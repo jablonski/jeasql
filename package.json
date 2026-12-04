@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
-    "jeasx": "3.1.0"
+    "jeasx": "3.1.1"
   },
   "devDependencies": {
     "typescript": "7.0.2"
