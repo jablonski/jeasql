@@ -12,4 +12,4 @@ RUN node --run build
 
 HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- "http://localhost:${PORT:-3000}/health" > /dev/null || exit 1
 
-CMD ["node","node_modules/jeasx/cli.js","start"]
+CMD ["node","node_modules/jeasx/start.js"]
