@@ -3,8 +3,7 @@ import HiddenFields from "./HiddenFields.tsx";
 
 /** Where page links lead: a URL per page, or a POST form re-sending `fields` with `page`. */
 export type PageTarget =
-  | { href: (page: number) => string }
-  | { action: string; fields: Record<string, string> };
+  { href: (page: number) => string } | { action: string; fields: Record<string, string> };
 
 /**
  * Page links. With `pages` the total is known (and "Last" is offered); otherwise

@@ -26,6 +26,11 @@ export default {
     define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
   }),
 
+  /** @type {() => import("bun").BuildConfig} */
+  BUN_SERVER_OPTIONS: () => ({
+    define: { "process.env.BUILD_ID": `"${Date.now().toString(36)}"` },
+  }),
+
   /** @type {(fastify: import("fastify").FastifyInstance) => import("fastify").FastifyInstance} */
   FASTIFY_SERVER: (fastify) =>
     fastify
@@ -35,7 +40,9 @@ export default {
         "multipart/form-data",
         { parseAs: "buffer", bodyLimit: 64 * 1024 * 1024 },
         (request, body, done) => {
-          new Response(body, { headers: { "content-type": request.headers["content-type"] } })
+          new Response(body, {
+            headers: { "content-type": request.headers["content-type"] },
+          })
             .formData()
             .then(
               (form) => done(null, form),

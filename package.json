@@ -6,19 +6,11 @@
     "start": "jeasx start",
     "build": "jeasx build",
     "dev": "jeasx dev",
-    "clean": "jeasx clean",
-    "test": "node --test",
-    "check": "tsc"
+    "clean": "jeasx clean"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
     "jeasx": "3.1.1"
-  },
-  "devDependencies": {
-    "typescript": "7.0.2"
-  },
-  "engines": {
-    "node": ">=24"
   },
   "allowScripts": {
     "esbuild": true

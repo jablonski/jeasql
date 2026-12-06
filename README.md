@@ -68,15 +68,15 @@ Need some data to try it out? Use the [Northwind sample database](https://github
 
 Set these as environment variables, or put them in a `.env.local` file (ignored by git).
 
-| Variable             | Default                                      | Description                                                                                                  |
-| -------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `AUTH_USERNAME`      | –                                            | Username for the login. **Required.**                                                                        |
-| `AUTH_PASSWORD`      | –                                            | Password for the login. **Required.**                                                                        |
-| `AUTH_SECRET`        | random per start                             | Key that signs the session cookie. Changing it, or a restart without it, logs everyone out.                  |
-| `AUTH_SESSION_HOURS` | `12`                                         | How long a login lasts. Logging out invalidates the session right away.                                      |
+| Variable             | Default                                      | Description                                                                                                                                                             |
+| -------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_USERNAME`      | –                                            | Username for the login. **Required.**                                                                                                                                   |
+| `AUTH_PASSWORD`      | –                                            | Password for the login. **Required.**                                                                                                                                   |
+| `AUTH_SECRET`        | random per start                             | Key that signs the session cookie. Changing it, or a restart without it, logs everyone out.                                                                             |
+| `AUTH_SESSION_HOURS` | `12`                                         | How long a login lasts. Logging out invalidates the session right away.                                                                                                 |
 | `TRUST_PROXY`        | –                                            | Set to `true` behind a reverse proxy, so its `X-Forwarded-*` headers are trusted: the cross-site check uses `X-Forwarded-Host`, login rate limiting the real client IP. |
-| `PORT`               | `3000`                                       | Port to listen on.                                                                                           |
-| `HOST`               | `localhost` in dev, all interfaces otherwise | Interface to bind to.                                                                                        |
+| `PORT`               | `3000`                                       | Port to listen on.                                                                                                                                                      |
+| `HOST`               | `localhost` in dev, all interfaces otherwise | Interface to bind to.                                                                                                                                                   |
 
 > Without `AUTH_USERNAME` and `AUTH_PASSWORD`, the app only shows a setup notice.
 >

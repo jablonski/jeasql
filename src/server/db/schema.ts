@@ -56,8 +56,7 @@ export function listObjects() {
  */
 export function findObject(name: string) {
   return db().prepare(`${OBJECTS_SQL} AND name = ? COLLATE NOCASE`).get(String(name)) as
-    | SchemaObject
-    | undefined;
+    SchemaObject | undefined;
 }
 
 /** Table and view names with their column names, e.g. for SQL completion. */
