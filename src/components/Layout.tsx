@@ -1,12 +1,12 @@
 import { html } from "jsx-async-runtime";
-import ConfirmDialog from "./ConfirmDialog.tsx";
-import Header from "./Header.tsx";
-import Sidebar from "./Sidebar.tsx";
 import { dbPath, inTransaction } from "../server/db.ts";
 import { readFlash } from "../server/http/flash.ts";
 import { queryParams } from "../server/http/request.ts";
 import { url } from "../server/http/url.ts";
 import type { ThisContext } from "../types.d.ts";
+import ConfirmDialog from "./ConfirmDialog.tsx";
+import Header from "./Header.tsx";
+import Sidebar from "./Sidebar.tsx";
 
 /**
  * Page frame. With `bare`, there is no header or sidebar: no menu, database info or logout
@@ -42,7 +42,7 @@ export default function Layout(
         <head>
           <meta charset="utf-8" />
           <meta name="description" content={description} />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="viewport" content="width=device-width" />
           <meta name="format-detection" content="telephone=no" />
           <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
           <link rel="stylesheet" href={url("/index.css", { v: process.env.BUILD_ID })} />
