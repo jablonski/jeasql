@@ -9,7 +9,7 @@
     "clean": "jeasx clean"
   },
   "dependencies": {
-    "@fastify/cookie": "11.1.5",
+    "@fastify/cookie": "11.1.6",
     "jeasx": "3.3.0"
   },
   "allowScripts": {
