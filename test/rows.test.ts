@@ -3,18 +3,18 @@ import { describe, test } from "node:test";
 import {
   alterTable,
   closeDatabase,
+  countRows,
   db,
+  deleteRow,
+  describeTable,
   findObject,
+  insertRow,
   isWithoutRowid,
   openDatabase,
-  deleteRow,
-  insertRow,
+  parseFilters,
   readBlob,
-  describeTable,
   readTablePage,
   updateCell,
-  countRows,
-  parseFilters,
 } from "../src/server/db.ts";
 import { keyJson } from "../src/server/db/rowKey.ts";
 import { tempDatabase } from "./helpers.ts";
@@ -258,7 +258,7 @@ describe("readTablePage", () => {
       limit: 10,
       offset: 0,
     });
-    [...rows];
+    Array.from(rows); // Runs the query to the end, which also closes its cursor.
     assert.equal(rowKey, undefined);
   });
 });

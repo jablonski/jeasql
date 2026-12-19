@@ -1,3 +1,4 @@
+import type { FastifyRequest } from "fastify";
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { queryParams } from "../src/server/http/request.ts";
@@ -8,7 +9,9 @@ const config = (await import(configPath)).default;
 
 describe("queryParams", () => {
   test("keeps the last value of a repeated parameter", () => {
-    const params = queryParams({ query: { sort: ["a", "b"], name: "t" } } as any);
+    const params = queryParams({
+      query: { sort: ["a", "b"], name: "t" },
+    } as unknown as FastifyRequest);
     assert.equal(params.sort, "b");
     assert.equal(params.name, "t");
     assert.equal(params.constructor, undefined);

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { db } from "../src/server/db.ts";
+import type { RouteProps } from "../src/types.d.ts";
 import { tempDatabase } from "./helpers.ts";
 
 // auth.ts reads the credentials when it is loaded, so set them before importing it.
@@ -20,7 +21,7 @@ type Fake = { code?: number; location?: string; cookies: string[]; result?: unkn
 
 /** A request plus a reply that records status, redirect target and cleared cookies. */
 function call(
-  handler: (this: object, props: any) => unknown,
+  handler: (this: object, props: RouteProps) => unknown,
   {
     method = "GET",
     path = "/",
@@ -63,7 +64,8 @@ function call(
     cookies: loggedIn ? { [COOKIE]: sessionToken() } : {},
   };
   // The same object the reply writes to, so async handlers fill it in after `await result`.
-  return Object.assign(fake, { result: handler.call({}, { request, reply }) });
+  const props = { request, reply } as unknown as RouteProps;
+  return Object.assign(fake, { result: handler.call({}, props) });
 }
 
 /** The flash message of a redirect target, if its signature is valid. */

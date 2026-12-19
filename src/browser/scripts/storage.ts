@@ -16,5 +16,7 @@ export function load(key: string): string | null {
 export function save(key: string, value: string) {
   try {
     sessionStorage.setItem(PREFIX + key, value);
-  } catch {}
+  } catch {
+    // Storage is blocked or full: the value just isn't kept.
+  }
 }

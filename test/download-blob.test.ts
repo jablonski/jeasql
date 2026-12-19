@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { db } from "../src/server/db.ts";
 import downloadBlob from "../src/routes/[download-blob].ts";
+import { db } from "../src/server/db.ts";
+import type { RouteProps } from "../src/types.d.ts";
 import { tempDatabase } from "./helpers.ts";
 
 tempDatabase();
@@ -24,7 +25,7 @@ function download(query: Record<string, string>) {
       return reply;
     },
   };
-  out.body = downloadBlob({ request: { query, headers: {} }, reply } as any);
+  out.body = downloadBlob({ request: { query, headers: {} }, reply } as unknown as RouteProps);
   return out;
 }
 

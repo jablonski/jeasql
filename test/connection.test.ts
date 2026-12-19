@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 import { closeDatabase, db, dbPath, openDatabase, PAGE_SIZE, parsePage } from "../src/server/db.ts";
+import type { RouteProps } from "../src/types.d.ts";
 
 process.env.AUTH_USERNAME = "admin";
 process.env.AUTH_PASSWORD = "secret";
@@ -54,7 +55,7 @@ describe("guard without an open database", () => {
       headers: { accept: "application/json" },
       cookies: { [COOKIE]: sessionToken() },
     };
-    const result = guard.call({}, { request, reply } as any);
+    const result = guard.call({}, { request, reply } as unknown as RouteProps);
     assert.equal(status, 409);
     assert.match(String(result), /"error":"No database open/);
   });

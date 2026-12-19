@@ -45,6 +45,7 @@ export function guessType(bytes: Uint8Array) {
     return BINARY;
   }
   // Control characters other than tab, newline, CR and form feed: valid UTF-8, but not text.
+  // eslint-disable-next-line no-control-regex -- matching control characters is the point
   if (/[\x00-\x08\x0e-\x1f]/.test(text)) {
     return BINARY;
   }
@@ -62,7 +63,9 @@ export function guessType(bytes: Uint8Array) {
     try {
       JSON.parse(text);
       return { type: "application/json", ext: "json" };
-    } catch {}
+    } catch {
+      // Not JSON after all: plain text.
+    }
   }
   return { type: "text/plain; charset=utf-8", ext: "txt" };
 }

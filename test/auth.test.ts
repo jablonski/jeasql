@@ -1,3 +1,4 @@
+import type { FastifyRequest } from "fastify";
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
@@ -9,7 +10,7 @@ const { safeNext } = await import("../src/server/http/redirect.ts");
 const { readFlash, signFlash } = await import("../src/server/http/flash.ts");
 
 const request = (token: string | undefined) =>
-  ({ cookies: token === undefined ? {} : { [auth.COOKIE]: token } }) as any;
+  ({ cookies: token === undefined ? {} : { [auth.COOKIE]: token } }) as unknown as FastifyRequest;
 
 describe("credentials", () => {
   test("accepts only the configured username and password", () => {
