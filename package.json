@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@fastify/cookie": "11.1.6",
-    "jeasx": "3.3.0"
+    "jeasx": "3.4.0"
   },
   "allowScripts": {
     "esbuild": true
